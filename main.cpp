@@ -28,8 +28,11 @@ std::vector<std::string> getAvailableSerialPorts() {
     std::vector<std::string> ports;
     for (const auto& entry : std::filesystem::directory_iterator("/dev")) {
         std::string path = entry.path().string();
-        if (path.rfind("/dev/ttyUSB", 0) == 0) ports.push_back(path);
+        if (path.rfind("/dev/ttyHAND0", 0) == 0) ports.push_back(path);
+        if (path.rfind("/dev/ttyHAND1", 0) == 0) ports.push_back(path);
+        //if (path.rfind("/dev/ttyCH343USB2", 0) == 0) ports.push_back(path);
     }
+    
     spdlog::info("Available Serial Ports: {}", fmt::join(ports, ", "));
     return ports;
 }
